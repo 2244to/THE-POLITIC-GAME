@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politician Fighter 2D</title>
+    <!-- Use Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="ui-container" class="glass-panel">
+        <h1 class="game-title">Politician Fighter 2D</h1>
+        
+        <div class="form-group">
+            <label for="playerName">Twoja nazwa (Nick)</label>
+            <input type="text" id="playerName" placeholder="Wpisz swój nick..." maxlength="15">
+        </div>
+
+        <div class="character-selection">
+            <h2>Wybierz swojego gracza:</h2>
+            <div class="card-container">
+                <div class="character-card active" data-id="tusk" id="card-tusk">
+                    <div class="card-icon" style="background-color: #ff6b6b;">T</div>
+                    <h3>Donald Tusk</h3>
+                    <p>Broń: Kij Baseballowy (blisko)</p>
+                </div>
+                <div class="character-card" data-id="kaczynski" id="card-kaczynski">
+                    <div class="card-icon" style="background-color: #4dabf7;">K</div>
+                    <h3>Jarosław Kaczyński</h3>
+                    <p>Broń: Rzut kotem (dystans)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-controls">
+            <div class="form-group">
+                <label for="roomCode">Kod Pokoju (opcjonalny)</label>
+                <input type="text" id="roomCode" placeholder="Zostaw puste aby stworzyć nowy" maxlength="4" style="text-transform: uppercase;">
+            </div>
+            <button id="joinBtn" class="btn primary-btn">Zaczynamy!</button>
+        </div>
+        
+        <div id="statusMessage" class="status-message hidden">Łączenie do pokoju...</div>
+    </div>
+
+    <!-- The actual game container, hidden initially -->
+    <div id="game-container" class="hidden">
+        <div class="hud">
+            <div class="player-hud left">
+                <h3 id="p1-name">Gracz 1</h3>
+                <div class="health-bar-container"><div id="p1-health" class="health-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="room-info">
+                <h3>Pokój: <span id="displayRoomId"></span></h3>
+                <p id="gameStatusText">Czekaj na przeciwnika...</p>
+                <div style="font-size: 0.8rem; color: #94a3b8; text-align: center; margin-top: 5px;">Sterowanie: WASD/Strzałki - Ruch | Spacja - Skok | Myszka/J - Atak</div>
+            </div>
+            <div class="player-hud right">
+                <h3 id="p2-name">Gracz 2</h3>
+                <div class="health-bar-container"><div id="p2-health" class="health-fill" style="width: 100%;"></div></div>
+            </div>
+        </div>
+        <canvas id="gameCanvas" width="1200" height="700"></canvas>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <script type="module" src="js/game.js"></script>
+</body>
+</html>
